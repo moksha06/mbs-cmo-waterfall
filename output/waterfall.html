@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waterfall: how a mortgage bond splits its cash</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2a2420;--sub:#6b6158;--mute:#998e83;--line:#e4dccd;--A:#2f6f6a;--B:#6aa391;--C:#c08a3e;--Z:#b4533a;--track:#efe7d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#24201c;--ink:#efe8dd;--sub:#b5aa9c;--mute:#8a8075;--line:#3a332c;--A:#5fb3a9;--B:#9fd0bd;--C:#e0b066;--Z:#e07e63;--track:#2f2a24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Charter,"Iowan Old Style",Georgia,serif}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 60px}
+header{display:flex;gap:14px;align-items:center}h1{font-size:28px;margin:0;font-weight:600;letter-spacing:-.01em}
+.dek{color:var(--sub);margin:6px 0 18px;max-width:720px}
+.story{border-left:3px solid var(--Z);padding:4px 0 4px 14px;margin:0 0 22px;color:var(--sub);font-style:italic}.story b{font-style:normal;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lbl{font-size:12px;color:var(--sub);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font:13px/1 inherit;font-family:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--Z)}button:focus-visible,input:focus-visible{outline:2px solid var(--Z);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center}.play{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:14px}
+.buckets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bk h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}.bk h3 small{font-size:11px;color:var(--mute);font-weight:400}
+.tank{height:70px;background:var(--track);border-radius:8px;margin:10px 0 8px;position:relative;overflow:hidden}.tank i{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 8px 8px;transition:height .15s}
+.bk .n{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.bk .s{font-size:12px;color:var(--sub)}
+h2{font-size:20px;margin:30px 0 6px;font-weight:600}.p{color:var(--sub);margin:0 0 10px;max-width:740px}
+.chart{position:relative;height:250px}
+.flow{display:grid;grid-template-columns:1.1fr auto 1fr;gap:10px;align-items:stretch}
+.flow .col{display:flex;flex-direction:column;gap:6px}.fl{background:var(--track);border-radius:8px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px}.fl b{font-variant-numeric:tabular-nums}
+.arrow{align-self:center;color:var(--mute);font-size:22px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:4px 0 8px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--sub)}
+.foot{font-size:12px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.controls,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.buckets{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="7" y="8" width="11" height="5" rx="1.5" fill="var(--A)"/><rect x="13" y="16" width="11" height="5" rx="1.5" fill="var(--B)"/><rect x="19" y="24" width="11" height="5" rx="1.5" fill="var(--C)"/><rect x="25" y="32" width="8" height="3" rx="1.5" fill="var(--Z)"/><path d="M18 10.5 q3 0 3 5 M24 18.5 q3 0 3 5 M30 26.5 q2.5 0 2.5 5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></svg>
+<h1>Waterfall</h1>
+</header>
+<p class="dek sans">A $100 million pool of 30-year mortgages, split into four bonds that take turns getting paid back. Change how fast homeowners prepay and watch who gets their money first, and who waits.</p>
+<p class="story"><b>Why I built this.</b> I'd read about CMOs and tranches, but I wanted to learn it properly myself. The best way I know is to build the waterfall, follow every dollar, and break it with different prepayment speeds.</p>
+
+<div class="card sans controls">
+<div>
+<span class="lbl" id="sc-l">Scenario</span>
+<div class="chips" role="group" aria-labelledby="sc-l" id="chips"></div>
+<label class="lbl" for="psa" style="margin-top:14px">Prepayment speed: <b id="psao" style="color:var(--ink)"></b></label>
+<input id="psa" type="range" min="0" max="800" step="5" value="150">
+</div>
+<div>
+<label class="lbl" for="mo">Month: <b id="moo" style="color:var(--ink)"></b></label>
+<div class="row"><button class="play" id="play" aria-label="Play months">▶</button><input id="mo" type="range" min="1" max="360" step="1" value="24"></div>
+<p id="pooln" style="font-size:13px;color:var(--sub);margin:10px 0 0"></p>
+</div>
+</div>
+
+<div class="buckets sans" id="buckets" aria-live="polite"></div>
+
+<h2>Follow this month's cash</h2>
+<p class="p sans" id="flowp"></p>
+<div class="card sans flow" id="flow"></div>
+
+<h2>Who gets principal, and when</h2>
+<p class="p sans">Principal paid each month, by tranche. Each one waits for the one before it to be paid off. Drag the speed and the whole picture slides left (faster) or right (slower).</p>
+<div class="legend sans" id="lg"></div>
+<div class="card"><div class="chart"><canvas id="area" role="img" aria-label="Principal paid per month by tranche"></canvas></div></div>
+
+<h2>How long is each bond, really?</h2>
+<p class="p sans">Weighted average life: on average, how many years until a dollar of principal comes back. A is short and steady. C and Z swing the most, which is the risk a buyer of those bonds takes on. Computed by the Python engine; the dot marks your current speed.</p>
+<div class="card"><div class="chart"><canvas id="walc" role="img" aria-label="Weighted average life by prepayment speed"></canvas></div></div>
+
+<h2>The words, in plain English</h2>
+<div class="card sans"><dl>
+<dt>PSA speed</dt><dd>The standard scale for prepayments. 100 PSA means prepayments ramp up over the first 30 months to 6% of the balance per year, then stay flat. 200 PSA is twice that, and 50 PSA is half.</dd>
+<dt>Sequential pay</dt><dd>All principal goes to A until A is gone, then B, then C, then Z. Everyone gets interest along the way.</dd>
+<dt>Z tranche</dt><dd>It earns interest but isn't paid in cash. The interest is added to Z's balance, and that cash pays down A, B and C faster. Z starts getting paid only once they're all gone.</dd>
+<dt>Contraction risk</dt><dd>When rates fall, homeowners refinance, and your bond pays back early just when reinvesting pays less.</dd>
+<dt>Extension risk</dt><dd>When rates rise, nobody refinances, and your money is stuck at an old rate for longer than planned.</dd>
+</dl></div>
+
+<p class="foot sans" id="foot"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const D={"as_of": "2026-12-24", "rate": 0.0721, "wac": 0.0725, "coupon": 0.06749999999999999, "face": 100000000, "tranches": [{"name": "A", "balance": 40000000.0, "accrual": false}, {"name": "B", "balance": 30000000.0, "accrual": false}, {"name": "C", "balance": 20000000.0, "accrual": false}, {"name": "Z", "balance": 10000000.0, "accrual": true}], "table": [{"psa": 0, "pool_wal": 20.080477354514446, "A": {"wal": 8.433744841208584, "start": 1, "end": 173}, "B": {"wal": 17.396092286559796, "start": 173, "end": 240}, "C": {"wal": 21.425238597265405, "start": 240, "end": 273}, "Z": {"wal": 26.715562824959985, "start": 273, "end": 360}}, {"psa": 25, "pool_wal": 17.281929274979255, "A": {"wal": 6.290462783659295, "start": 1, "end": 137}, "B": {"wal": 14.622037038270127, "start": 137, "end": 211}, "C": {"wal": 19.2549251803312, "start": 211, "end": 251}, "Z": {"wal": 25.69756191327187, "start": 251, "end": 360}}, {"psa": 50, "pool_wal": 15.022060239870397, "A": {"wal": 5.024311770360128, "start": 1, "end": 112}, "B": {"wal": 12.372959570517287, "start": 112, "end": 184}, "C": {"wal": 17.237734257485425, "start": 184, "end": 229}, "Z": {"wal": 24.568959519607393, "start": 229, "end": 360}}, {"psa": 75, "pool_wal": 13.184974344993785, "A": {"wal": 4.220908856800468, "start": 1, "end": 93}, "B": {"wal": 10.627765893259415, "start": 93, "end": 162}, "C": {"wal": 15.462181957844082, "start": 162, "end": 209}, "Z": {"wal": 23.339743721653857, "start": 209, "end": 360}}, {"psa": 100, "pool_wal": 11.681046403687644, "A": {"wal": 3.6751591181788705, "start": 1, "end": 81}, "B": {"wal": 9.281244491658171, "start": 81, "end": 144}, "C": {"wal": 13.941226693879415, "start": 144, "end": 191}, "Z": {"wal": 22.06481767241793, "start": 191, "end": 360}}, {"psa": 125, "pool_wal": 10.440820374478028, "A": {"wal": 3.283047155141785, "start": 1, "end": 71}, "B": {"wal": 8.23088892991282, "start": 71, "end": 129}, "C": {"wal": 12.651172113288547, "start": 129, "end": 176}, "Z": {"wal": 20.753651403012142, "start": 176, "end": 360}}, {"psa": 150, "pool_wal": 9.410336571377343, "A": {"wal": 2.988186543968377, "start": 1, "end": 64}, "B": {"wal": 7.398156084265438, "start": 64, "end": 117}, "C": {"wal": 11.557698170464846, "start": 117, "end": 162}, "Z": {"wal": 19.50492042490466, "start": 162, "end": 360}}, {"psa": 175, "pool_wal": 8.54755390972039, "A": {"wal": 2.758652374098031, "start": 1, "end": 58}, "B": {"wal": 6.726151535375069, "start": 58, "end": 106}, "C": {"wal": 10.626462985735705, "start": 106, "end": 151}, "Z": {"wal": 18.27088176724907, "start": 151, "end": 360}}, {"psa": 200, "pool_wal": 7.819610605646975, "A": {"wal": 2.574477596066494, "start": 1, "end": 53}, "B": {"wal": 6.175245853809488, "start": 53, "end": 98}, "C": {"wal": 9.828434681748426, "start": 98, "end": 140}, "Z": {"wal": 17.15708726581686, "start": 140, "end": 360}}, {"psa": 225, "pool_wal": 7.200726361263122, "A": {"wal": 2.42335688006229, "start": 1, "end": 50}, "B": {"wal": 5.71626844272728, "start": 50, "end": 91}, "C": {"wal": 9.139744278135053, "start": 91, "end": 131}, "Z": {"wal": 16.101194637845225, "start": 131, "end": 360}}, {"psa": 250, "pool_wal": 6.670595036910284, "A": {"wal": 2.29677464111318, "start": 1, "end": 46}, "B": {"wal": 5.329337786795503, "start": 46, "end": 84}, "C": {"wal": 8.540361075677138, "start": 84, "end": 123}, "Z": {"wal": 15.130788212400086, "start": 123, "end": 360}}, {"psa": 275, "pool_wal": 6.213152196551622, "A": {"wal": 2.1893093616300807, "start": 1, "end": 44}, "B": {"wal": 4.998607772380332, "start": 44, "end": 79}, "C": {"wal": 8.015348261755111, "start": 79, "end": 116}, "Z": {"wal": 14.239392608398909, "start": 116, "end": 360}}, {"psa": 300, "pool_wal": 5.815629102807012, "A": {"wal": 2.0961474275222858, "start": 1, "end": 42}, "B": {"wal": 4.71368942564166, "start": 42, "end": 74}, "C": {"wal": 7.552423865745111, "start": 74, "end": 110}, "Z": {"wal": 13.419940456417466, "start": 110, "end": 360}}, {"psa": 325, "pool_wal": 5.467825598379657, "A": {"wal": 2.014883153429994, "start": 1, "end": 40}, "B": {"wal": 4.4654791379308465, "start": 40, "end": 70}, "C": {"wal": 7.1413523807121, "start": 70, "end": 104}, "Z": {"wal": 12.687473197142731, "start": 104, "end": 360}}, {"psa": 350, "pool_wal": 5.161550290103833, "A": {"wal": 1.9431747286676195, "start": 1, "end": 38}, "B": {"wal": 4.247190890421966, "start": 38, "end": 66}, "C": {"wal": 6.774785024019593, "start": 66, "end": 99}, "Z": {"wal": 12.01003602884902, "start": 99, "end": 360}}, {"psa": 375, "pool_wal": 4.8901886755062955, "A": {"wal": 1.8787028786040307, "start": 1, "end": 36}, "B": {"wal": 4.05524555954642, "start": 36, "end": 63}, "C": {"wal": 6.444941116342303, "start": 63, "end": 94}, "Z": {"wal": 11.40151416643779, "start": 94, "end": 360}}, {"psa": 400, "pool_wal": 4.6483691906029305, "A": {"wal": 1.8212549756452245, "start": 1, "end": 35}, "B": {"wal": 3.883425448420395, "start": 35, "end": 60}, "C": {"wal": 6.1479992368718, "start": 60, "end": 90}, "Z": {"wal": 10.833973280574698, "start": 90, "end": 360}}, {"psa": 425, "pool_wal": 4.431704284563813, "A": {"wal": 1.7689082929329167, "start": 1, "end": 34}, "B": {"wal": 3.7300889070407997, "start": 34, "end": 58}, "C": {"wal": 5.87851189987079, "start": 58, "end": 86}, "Z": {"wal": 10.320897701112072, "start": 86, "end": 360}}, {"psa": 450, "pool_wal": 4.236589060643112, "A": {"wal": 1.7210447833769926, "start": 1, "end": 33}, "B": {"wal": 3.592020188459578, "start": 33, "end": 55}, "C": {"wal": 5.633535443386045, "start": 55, "end": 83}, "Z": {"wal": 9.838744558684242, "start": 83, "end": 360}}, {"psa": 475, "pool_wal": 4.060044162488494, "A": {"wal": 1.6770524082991993, "start": 1, "end": 32}, "B": {"wal": 3.4674262545287955, "start": 32, "end": 53}, "C": {"wal": 5.409272987202624, "start": 53, "end": 79}, "Z": {"wal": 9.415327998551923, "start": 79, "end": 360}}, {"psa": 500, "pool_wal": 3.899592737043339, "A": {"wal": 1.636319014113566, "start": 1, "end": 31}, "B": {"wal": 3.3542396927289997, "start": 31, "end": 51}, "C": {"wal": 5.203991256923822, "start": 51, "end": 76}, "Z": {"wal": 9.013330332891586, "start": 76, "end": 360}}, {"psa": 525, "pool_wal": 3.7531637045507686, "A": {"wal": 1.5982257139403668, "start": 1, "end": 30}, "B": {"wal": 3.2511827495560173, "start": 30, "end": 50}, "C": {"wal": 5.0154570515873145, "start": 50, "end": 74}, "Z": {"wal": 8.630908103425845, "start": 74, "end": 360}}, {"psa": 550, "pool_wal": 3.6190153922763884, "A": {"wal": 1.5629440921580773, "start": 1, "end": 30}, "B": {"wal": 3.157117220204725, "start": 30, "end": 48}, "C": {"wal": 4.8407523451152565, "start": 48, "end": 71}, "Z": {"wal": 8.292224972268064, "start": 71, "end": 360}}, {"psa": 575, "pool_wal": 3.4956749786442494, "A": {"wal": 1.5300028773443024, "start": 1, "end": 29}, "B": {"wal": 3.0700543814042156, "start": 29, "end": 46}, "C": {"wal": 4.679504113464017, "start": 46, "end": 69}, "Z": {"wal": 7.967768947490536, "start": 69, "end": 360}}, {"psa": 600, "pool_wal": 3.3818902530998383, "A": {"wal": 1.4984154315022635, "start": 1, "end": 28}, "B": {"wal": 2.9910727843383285, "start": 28, "end": 45}, "C": {"wal": 4.52948886144297, "start": 45, "end": 66}, "Z": {"wal": 7.679113581569763, "start": 66, "end": 360}}, {"psa": 625, "pool_wal": 3.276591003788995, "A": {"wal": 1.4693176999292927, "start": 1, "end": 28}, "B": {"wal": 2.9167467296905785, "start": 28, "end": 44}, "C": {"wal": 4.39060576107802, "start": 44, "end": 64}, "Z": {"wal": 7.399772163026571, "start": 64, "end": 359}}, {"psa": 650, "pool_wal": 3.178857960611633, "A": {"wal": 1.4414042763658796, "start": 1, "end": 27}, "B": {"wal": 2.848278284645765, "start": 27, "end": 42}, "C": {"wal": 4.261144984109238, "start": 42, "end": 62}, "Z": {"wal": 7.140096663151382, "start": 62, "end": 349}}, {"psa": 675, "pool_wal": 3.0878976913574867, "A": {"wal": 1.4151238267134978, "start": 1, "end": 27}, "B": {"wal": 2.7848051924364694, "start": 27, "end": 41}, "C": {"wal": 4.1394141637639015, "start": 41, "end": 60}, "Z": {"wal": 6.898136401464548, "start": 60, "end": 339}}, {"psa": 700, "pool_wal": 3.003022208357479, "A": {"wal": 1.3901133076958179, "start": 1, "end": 26}, "B": {"wal": 2.725550570681763, "start": 26, "end": 40}, "C": {"wal": 4.025848433360437, "start": 40, "end": 59}, "Z": {"wal": 6.661868404735635, "start": 59, "end": 328}}, {"psa": 725, "pool_wal": 2.9236323188582993, "A": {"wal": 1.366447208578104, "start": 1, "end": 26}, "B": {"wal": 2.669860036521225, "start": 26, "end": 39}, "C": {"wal": 3.9195860759229273, "start": 39, "end": 57}, "Z": {"wal": 6.449857472150852, "start": 57, "end": 318}}, {"psa": 750, "pool_wal": 2.849203964218102, "A": {"wal": 1.3436147386639377, "start": 1, "end": 25}, "B": {"wal": 2.6178694864933716, "start": 25, "end": 38}, "C": {"wal": 3.8194371405250602, "start": 38, "end": 55}, "Z": {"wal": 6.251576443669318, "start": 55, "end": 307}}, {"psa": 775, "pool_wal": 2.7792769562419184, "A": {"wal": 1.3223760769577775, "start": 1, "end": 25}, "B": {"wal": 2.568495150805082, "start": 25, "end": 38}, "C": {"wal": 3.72551214747943, "start": 38, "end": 54}, "Z": {"wal": 6.055356049740172, "start": 54, "end": 297}}, {"psa": 800, "pool_wal": 2.7134456450615367, "A": {"wal": 1.3011668862770118, "start": 1, "end": 25}, "B": {"wal": 2.5234037046649687, "start": 25, "end": 37}, "C": {"wal": 3.636043597553783, "start": 37, "end": 53}, "Z": {"wal": 5.871515480411337, "start": 53, "end": 287}}], "check": {"psa": 165, "A_principal_m24": 768013.34, "Z_balance_m60": 13922833.36, "C_wal": 10.981495178646874}};
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const T=D.tranches.map(t=>t.name),COL=Object.fromEntries(T.map(n=>[n,css('--'+n)]));
+const m$=x=>x>=1e6?'$'+(x/1e6).toFixed(2)+'M':x>=1e3?'$'+(x/1e3).toFixed(0)+'K':'$'+x.toFixed(0);
+const SC=[["Rates rise 1 pt",75],["Rates stay near "+(D.rate*100).toFixed(1)+"%",150],["Rates fall 2 pts: refi wave",450]];
+// Same engine as cmo/pool.py and cmo/waterfall.py, so any speed reprices instantly
+function smm(age,psa){const c=Math.min(.06*Math.min(age,30)/30*psa/100,.999);return 1-(1-c)**(1/12)}
+function run(psa){const n=360,r=D.wac/12;let b=D.face;const P={bal:[],int:[],sch:[],pre:[],prin:[]};
+ for(let t=0;t<n;t++){if(b<=1e-6){P.bal.push(0);P.int.push(0);P.sch.push(0);P.pre.push(0);P.prin.push(0);continue}
+  const pay=b*r/(1-(1+r)**-(n-t)),s=pay-b*r,p=(b-s)*smm(t+1,psa);P.bal.push(b);P.int.push(b*D.coupon/12);P.sch.push(s);P.pre.push(p);P.prin.push(s+p);b-=s+p}
+ const bal=Object.fromEntries(D.tranches.map(t=>[t.name,t.balance])),R=Object.fromEntries(T.map(x=>[x,{bal:[],int:[],prin:[],acc:[]}]));
+ for(let t=0;t<n;t++){let acc=0;const seniors=D.tranches.some(o=>!o.accrual&&bal[o.name]>1e-6);
+  for(const tr of D.tranches){const x=R[tr.name];x.bal.push(bal[tr.name]);const i=bal[tr.name]*D.coupon/12;
+   if(tr.accrual&&seniors){x.acc.push(i);x.int.push(0);bal[tr.name]+=i;acc+=i}else{x.acc.push(0);x.int.push(i)}}
+  let av=P.prin[t]+acc;for(const tr of D.tranches){const pay=Math.min(av,bal[tr.name]);R[tr.name].prin.push(pay);bal[tr.name]-=pay;av-=pay}}
+ return{P,R}}
+const wal=a=>{const s=a.reduce((x,y)=>x+y,0);return s?a.reduce((x,y,i)=>x+y*(i+1),0)/s/12:0};
+
+let cur;
+$('chips').innerHTML=SC.map(([l,v])=>`<button data-v="${v}" aria-pressed="false">${l} <span style="opacity:.6">~${v} PSA</span></button>`).join('');
+$('lg').innerHTML=T.map(n=>`<span><i style="background:${COL[n]}"></i>${n}</span>`).join('');
+const grid={color:css('--line')},tick={color:css('--sub')};
+const area=new Chart($('area'),{type:'line',data:{labels:[...Array(360).keys()].map(i=>i+1),datasets:T.map(n=>({label:n,data:[],borderColor:COL[n],backgroundColor:COL[n]+'cc',fill:true,pointRadius:0,borderWidth:1,stack:'s'}))},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>'Month '+c[0].label,label:c=>`${c.dataset.label}: ${m$(c.parsed.y)}`}}},
+ scales:{x:{grid:{display:false},ticks:{...tick,maxTicksLimit:13,callback:(v,i)=>i%24===0?'Yr '+(i/12):''}},y:{stacked:true,grid,ticks:{...tick,callback:v=>m$(v)}}}}});
+const psas=D.table.map(r=>r.psa);
+const walc=new Chart($('walc'),{type:'line',data:{labels:psas,datasets:[...T.map(n=>({label:n,data:D.table.map(r=>r[n].wal),borderColor:COL[n],borderWidth:2,pointRadius:0,tension:.2})),
+ {label:'now',data:[],type:'scatter',pointRadius:5,pointBackgroundColor:css('--ink')}]},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{filter:i=>i.dataset.label!=='now',callbacks:{title:c=>c[0].label+' PSA',label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(1)} years`}}},
+ scales:{x:{type:'linear',min:0,max:800,title:{display:true,text:'Prepayment speed (PSA)',color:css('--sub')},grid:{display:false},ticks:tick},y:{title:{display:true,text:'Years',color:css('--sub')},grid,ticks:tick}}}});
+
+function setPSA(){const psa=+$('psa').value;cur=run(psa);$('psao').textContent=psa+' PSA';
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===psa));
+ T.forEach((n,i)=>area.data.datasets[i].data=cur.R[n].prin);area.update();
+ walc.data.datasets[4].data=T.map(n=>({x:psa,y:wal(cur.R[n].prin)}));walc.update();
+ const life=cur.P.prin.findLastIndex(x=>x>1)+1;
+ $('area').setAttribute('aria-label',`Principal by month at ${psa} PSA. `+T.map(n=>`${n} average life ${wal(cur.R[n].prin).toFixed(1)} years`).join(', '));
+ setMonth()}
+function setMonth(){const m=+$('mo').value,t=m-1,P=cur.P,R=cur.R;$('moo').textContent=`${m} (year ${(m/12).toFixed(1)})`;
+ $('pooln').textContent=`Pool balance ${m$(P.bal[t])} of $100M. Borrowers pay ${(D.wac*100).toFixed(2)}%; bondholders get ${(D.coupon*100).toFixed(2)}%.`;
+ $('buckets').innerHTML=T.map(n=>{const tr=D.tranches.find(x=>x.name===n),b=R[n].bal[t],w=wal(R[n].prin),max=n==='Z'?Math.max(...R[n].bal):tr.balance;
+  const st=b<1?'Paid off':R[n].prin[t]>1?'Getting principal':n==='Z'&&R[n].acc[t]>0?'Growing (accruing)':'Waiting, earning interest';
+  return`<div class="bk"><h3>${n}<small>${m$(tr.balance)} at start</small></h3><div class="tank" aria-hidden="true"><i style="height:${Math.max(0,b/max*100)}%;background:${COL[n]}"></i></div><div class="n">${m$(b)}</div><div class="s">${st}</div><div class="s">Avg life ${w.toFixed(1)} yrs</div></div>`}).join('');
+ const prinTo=T.filter(n=>R[n].prin[t]>1),acc=R.Z.acc[t];
+ $('flowp').textContent=`In month ${m}, homeowners send in ${m$(P.int[t]+P.prin[t])} of cash (after servicing fees). Here's where every dollar goes.`;
+ const fl=(l,v,c)=>`<div class="fl"${c?` style="border-left:4px solid ${c}"`:''}><span>${l}</span><b>${m$(v)}</b></div>`;
+ $('flow').innerHTML=`<div class="col"><span class="lbl">Pool collects</span>${fl('Interest',P.int[t])}${fl('Scheduled principal',P.sch[t])}${fl('Prepayments',P.pre[t])}${acc>0?fl('Z interest, redirected',acc,COL.Z):''}</div>
+ <div class="arrow" aria-hidden="true">→</div>
+ <div class="col"><span class="lbl">Bondholders receive</span>${T.filter(n=>R[n].int[t]>1).map(n=>fl(`${n} interest`,R[n].int[t],COL[n])).join('')}${prinTo.map(n=>fl(`${n} principal`,R[n].prin[t],COL[n])).join('')}${acc>0?`<div class="fl"><span>Z's balance grows by</span><b>${m$(acc)}</b></div>`:''}</div>`}
+
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{$('psa').value=b.dataset.v;setPSA()});
+$('psa').oninput=setPSA;$('mo').oninput=setMonth;
+let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play months');return}
+ $('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause');if(+$('mo').value>=360)$('mo').value=1;
+ timer=setInterval(()=>{const v=+$('mo').value+3;if(v>360){$('play').click();return}$('mo').value=v;setMonth()},60)};
+setPSA();
+// self-test: the browser engine must match the Python engine
+const c=run(D.check.psa),ok=Math.abs(c.R.A.prin[23]-D.check.A_principal_m24)<.01&&Math.abs(c.R.Z.bal[59]-D.check.Z_balance_m60)<.01&&Math.abs(wal(c.R.C.prin)-D.check.C_wal)<1e-9;
+window.ENGINE_MATCH=ok;
+$('foot').textContent=`Mortgage rate: Freddie Mac 30-year average, ${(D.rate*100).toFixed(2)}% (week of ${D.as_of}, via FRED). Pool WAC rounded to ${(D.wac*100).toFixed(2)}%, less 0.50% servicing and guarantee fee. Deal: A $40M, B $30M, C $20M, Z $10M, all at the pass-through coupon. Scenario speeds are illustrative. The browser engine ${ok?'matches':'does NOT match'} the Python engine to the cent. Learning project, not investment advice.`;
+</script>
+</body></html>
